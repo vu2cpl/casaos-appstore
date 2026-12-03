@@ -1,6 +1,6 @@
 # casaos-appstore — HANDOVER
 
-Last updated: 2026-09-17
+Last updated: 2026-12-03
 
 ## What this is
 
@@ -37,6 +37,22 @@ keeps the shack's Immich current. Consumer: `macmini-server`
 
 ## Current state
 
+- **2026-12-03: first held release worked through, v3.3.6 → v3.4.2.**
+  v3.4.0, v3.4.1 and v3.4.2 were all held (issues #1–#3) for the same
+  compose change: Immich's compose added
+  `MACHINE_LEARNING_MODEL_REVISION: v2` to the ML service (opt-in to
+  the newer, optimised model exports; default `main` keeps the old ones,
+  immich-app/immich#31750). Added that line by hand to the live compose
+  on macmini-server (backup `docker-compose.yml.bak-pre-3.4.2-20261203`
+  beside it), ran the workflow with `approve=v3.4.2` (published
+  `immich-v3.4.2`, closed all three issues), restarted
+  `casaos-app-management`, then `PATCH /v2/app_management/compose/immich`.
+  Result: 4/4 healthy, API reports 3.4.2, DB migrations ran clean, ML
+  container has the variable, mounts unchanged, no update pending.
+  Approving only the newest held tag is enough; publishing closes the
+  older hold issues too.
+- Releases 3.2.4 → 3.3.6 (2026-09 → 2026-11) published automatically and
+  were installed with the Update button.
 - First store release `immich-v3.2.2` published by the workflow on
   2026-09-17 (zip 1532 bytes; release-asset HEAD returns that
   Content-Length through GitHub's redirects).
@@ -74,6 +90,7 @@ keeps the shack's Immich current. Consumer: `macmini-server`
 
 - [ ] Optionally set `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` repo
       secrets for publish/hold notices (Manoj to set; shack bot creds).
-- [ ] First real upstream release after 3.2.2: confirm the tile shows
-      Update and that clicking it lands cleanly (4/4 healthy, version
-      bump). Recorded in macmini-server HANDOVER too.
+- [x] ~~First real upstream release after 3.2.2: confirm the tile shows
+      Update and that clicking it lands cleanly.~~ Done: 3.2.4 → 3.3.6
+      came through the Update button, and the held 3.4.2 landed cleanly
+      on 2026-12-03 (4/4 healthy, version bump).
