@@ -58,6 +58,13 @@ app → Run workflow** with `approve` set to the Immich tag (e.g. `v3.3.0`).
 Do any manual compose edits the issue lists first, because a CasaOS update only
 swaps images.
 
+**The hold diff leaves out `image:` lines, yet the Update button applies every
+service's image, the database's included.** Before approving, compare the
+database image in `upstream/immich/docker-compose.yml` with the installed one. A
+Postgres major-version change (e.g. 14 → 19 in Immich v4) must be done by hand
+on the server first with Immich's `-upgrade` image, or the update puts the new
+Postgres on the old data folder.
+
 Optional Telegram notices: set the repo secrets `TELEGRAM_BOT_TOKEN` and
 `TELEGRAM_CHAT_ID`.
 

@@ -1,6 +1,6 @@
 # casaos-appstore — HANDOVER
 
-Last updated: 2026-12-03
+Last updated: 2026-12-25
 
 ## What this is
 
@@ -37,6 +37,36 @@ keeps the shack's Immich current. Consumer: `macmini-server`
 
 ## Current state
 
+- **2026-12-25: Immich v3.4.3 → v4.0.1 and Postgres 14 → 19, done by hand
+  on macmini-server, then v4.0.1 approved in the store.** v4.0.0/v4.0.1 were
+  held (#4, #5) for the major version and two compose changes (ML lost
+  `MACHINE_LEARNING_MODEL_REVISION: v2`, now the default; server gained a
+  `/cache` mount). **The hold diff did not show the third change:** upstream
+  moved the database image to `postgres:19-vectorchord1.5.0`. The Update button
+  would have put Postgres 19 on the Postgres 14 data folder. So, on the server:
+  1. Backups in `/home/manoj/immich-app/backup-pre-v4-20261225/`:
+     `immich-dump.sql.gz` (pg_dump, 585 MB), `pgdata-pg14-cold.tar.gz` (cold
+     tar of the stopped data folder, 1.1 GB), `docker-compose.yml.pre-v4`.
+  2. Pre-pulled the images, stopped the stack, edited
+     `/var/lib/casaos/apps/immich/docker-compose.yml`: server + ML `v4.0.1`,
+     `IMMICH_VERSION: v4`, model-revision line removed, new valkey digest,
+     cache bind `/home/manoj/immich-app/cache:/cache`, database
+     `postgres:19-vectorchord1.5.0-upgrade`.
+  3. Started the database alone: `Major upgrade 14 -> 19 complete` in about
+     a minute; data now in `postgres/19`, old cluster kept as `postgres/14.bak`.
+  4. Started the rest: v4 migrations ran, VectorChord 1.5.0 created,
+     `clip_index` (84,881 rows) and `face_index` (115,437) rebuilt in seconds,
+     `No schema drift detected`. 86,660 assets, all 4 containers healthy,
+     API reports 4.0.1.
+  5. Switched the database to plain `postgres:19-vectorchord1.5.0` (same
+     data folder; healthy, same asset count).
+  6. Ran the workflow with `approve=v4.0.1` (published `immich-v4.0.1`, closed
+     #4 and #5). The store's four images now equal the installed ones, so no
+     Update is pending.
+  Rollback while `14.bak` exists: stop the stack, delete `postgres/19`, move
+  the contents of `postgres/14.bak` back into `postgres/`, restore
+  `docker-compose.yml.pre-v4`. **Not yet checked by Manoj in the browser or
+  the phone apps** (v2 phone apps don't work with a v4 server).
 - **2026-12-03: first held release worked through, v3.3.6 → v3.4.2.**
   v3.4.0, v3.4.1 and v3.4.2 were all held (issues #1–#3) for the same
   compose change: Immich's compose added
@@ -88,6 +118,12 @@ keeps the shack's Immich current. Consumer: `macmini-server`
 
 ## Open items
 
+- [ ] After Manoj has checked Immich v4 (web, phones, smart search): delete
+      `/home/manoj/immich-app/postgres/14.bak` and, later,
+      `/home/manoj/immich-app/backup-pre-v4-20261225/` (about 3.5 GB together).
+- [ ] `update_immich.py`: name a database image change (above all a Postgres
+      major version) in the hold issue. Today the diff drops every `image:`
+      line, so v4's Postgres 14 → 19 switch was invisible in #4/#5.
 - [ ] Optionally set `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` repo
       secrets for publish/hold notices (Manoj to set; shack bot creds).
 - [x] ~~First real upstream release after 3.2.2: confirm the tile shows
