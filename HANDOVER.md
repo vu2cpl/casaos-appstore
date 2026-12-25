@@ -65,8 +65,8 @@ keeps the shack's Immich current. Consumer: `macmini-server`
      Update is pending.
   Rollback while `14.bak` exists: stop the stack, delete `postgres/19`, move
   the contents of `postgres/14.bak` back into `postgres/`, restore
-  `docker-compose.yml.pre-v4`. **Not yet checked by Manoj in the browser or
-  the phone apps** (v2 phone apps don't work with a v4 server).
+  `docker-compose.yml.pre-v4`. **Checked by Manoj on 2026-12-25 (web and
+  phones): looks good.**
 - **2026-12-03: first held release worked through, v3.3.6 → v3.4.2.**
   v3.4.0, v3.4.1 and v3.4.2 were all held (issues #1–#3) for the same
   compose change: Immich's compose added
@@ -118,7 +118,7 @@ keeps the shack's Immich current. Consumer: `macmini-server`
 
 ## Open items
 
-- [ ] After Manoj has checked Immich v4 (web, phones, smart search): delete
+- [ ] Manoj checked Immich v4 on 2026-12-25; on his yes, delete
       `/home/manoj/immich-app/postgres/14.bak` and, later,
       `/home/manoj/immich-app/backup-pre-v4-20261225/` (about 3.5 GB together).
 - [ ] `update_immich.py`: name a database image change (above all a Postgres
