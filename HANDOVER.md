@@ -63,9 +63,8 @@ keeps the shack's Immich current. Consumer: `macmini-server`
   6. Ran the workflow with `approve=v4.0.1` (published `immich-v4.0.1`, closed
      #4 and #5). The store's four images now equal the installed ones, so no
      Update is pending.
-  Rollback while `14.bak` exists: stop the stack, delete `postgres/19`, move
-  the contents of `postgres/14.bak` back into `postgres/`, restore
-  `docker-compose.yml.pre-v4`. **Checked by Manoj on 2026-12-25 (web and
+  `14.bak` and the backup folder were deleted the same day on Manoj's yes,
+  so this upgrade can no longer be rolled back. **Checked by Manoj on 2026-12-25 (web and
   phones): looks good.**
 - **2026-12-03: first held release worked through, v3.3.6 → v3.4.2.**
   v3.4.0, v3.4.1 and v3.4.2 were all held (issues #1–#3) for the same
@@ -118,9 +117,8 @@ keeps the shack's Immich current. Consumer: `macmini-server`
 
 ## Open items
 
-- [ ] Manoj checked Immich v4 on 2026-12-25; on his yes, delete
-      `/home/manoj/immich-app/postgres/14.bak` and, later,
-      `/home/manoj/immich-app/backup-pre-v4-20261225/` (about 3.5 GB together).
+- [x] ~~Delete `postgres/14.bak` and `backup-pre-v4-20261225/`.~~ Deleted
+      2026-12-25 on Manoj's yes; rollback to v3.4.3 is gone with them.
 - [ ] `update_immich.py`: name a database image change (above all a Postgres
       major version) in the hold issue. Today the diff drops every `image:`
       line, so v4's Postgres 14 → 19 switch was invisible in #4/#5.
